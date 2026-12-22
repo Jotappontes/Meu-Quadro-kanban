@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quadro Kanban Interativo</title>
+    <!-- Vincularemos nosso arquivo de estilo CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="kanban-header">
+        <h1>Meu Quadro Kanban</h1>
+        <button id="open-modal-btn" class="btn-primary">+ Nova Tarefa</button>
+    </header>
+
+    <!-- Container Principal do Kanban -->
+    <main class="kanban-board">
+        <!-- Coluna: A Fazer -->
+        <section class="kanban-column" data-status="todo">
+            <div class="column-header">
+                <h2>A Fazer</h2>
+                <span class="task-count" id="count-todo">0</span>
+            </div>
+            <div class="task-list" id="todo-list">
+                <!-- Os cartões de tarefa serão inseridos aqui dinamicamente via JavaScript -->
+            </div>
+        </section>
+
+        <!-- Coluna: Em Progresso -->
+        <section class="kanban-column" data-status="doing">
+            <div class="column-header">
+                <h2>Em Progresso</h2>
+                <span class="task-count" id="count-doing">0</span>
+            </div>
+            <div class="task-list" id="doing-list"></div>
+        </section>
+
+        <!-- Coluna: Concluído -->
+        <section class="kanban-column" data-status="done">
+            <div class="column-header">
+                <h2>Concluído</h2>
+                <span class="task-count" id="count-done">0</span>
+            </div>
+            <div class="task-list" id="done-list"></div>
+        </section>
+    </main>
+
+    <!-- Modal para Adicionar / Editar Tarefa -->
+    <div id="task-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="modal-title">Adicionar Nova Tarefa</h3>
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+                
+                <div class="form-group">
+                    <label for="task-title">Título:</label>
+                    <input type="text" id="task-title" required placeholder="Digite o título da tarefa...">
+                </div>
+
+                <div class="form-group">
+                    <label for="task-description">Descrição:</label>
+                    <textarea id="task-description" rows="3" placeholder="Detalhes da tarefa..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="close-modal-btn" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Nosso arquivo JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
